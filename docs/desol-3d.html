@@ -119,7 +119,7 @@ function pose(){
  P.legL.rotation.set(lL,0,lLz);P.legR.rotation.set(lR,0,lRz);
  P.eyeL.scale.y=P.eyeR.scale.y=bl;
 }
-renderer.setAnimationLoop(()=>{pose();controls.update();renderer.render(scene,camera);});
+renderer.setAnimationLoop(()=>{if(FZ===null)clock.getElapsedTime();pose();controls.update();renderer.render(scene,camera);});
 window.__desol={start,setAuto:v=>auto=v};
 </script>
 </body>

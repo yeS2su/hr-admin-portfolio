@@ -119,9 +119,9 @@ function pose(){
   const inn=Math.min(u/0.6,1), out=Math.max(0,(k-.8)/.2);
   const up=ease(inn)*(1-ease(out));
   const w=Math.sin((u-0.6)*9)*(u>0.6?1:0)*(1-ease(out));
-  aR=(Q.get('ar')? +Q.get('ar'):2.6)*up+0.25*w;
-  aRx=(Q.get('ax')? +Q.get('ax'):0.5)*up;
-  aL=-0.1*up; rz=-0.05*up; ry=-0.1*up;
+  aR=(Q.get('ar')? +Q.get('ar'):0.35)*up+0.3*w;
+  aRx=-(Q.get('ax')? +Q.get('ax'):2.75)*up;
+  aL=-0.1*up;
   if(u<0.25){sy=1-0.04*Math.sin(Math.PI*u/0.25);}}
  else if(mode==='walk'){
   const turn=ease(Math.min(u/0.45,1))*(1-ease(Math.max(0,(k-.85)/.15)));

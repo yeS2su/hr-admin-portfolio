@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>데솔 3D</title>
+<style>
+html,body{margin:0;height:100%;background:transparent;font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow:hidden}
+#wrap{position:relative;width:100%;height:100%}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.bar{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:0 10px}
+.bar button{border:1px solid #d9dcd2;background:rgba(255,255,255,.92);color:#232923;font:600 13.5px/1 inherit;font-family:inherit;padding:9px 15px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+.bar button:hover{background:#eef0e7}
+.bar button.on{background:#232923;color:#fff;border-color:#232923}
+.hint{position:absolute;top:12px;right:14px;font-size:12px;color:#8a8f88}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:#8a8f88;font-size:13px}
+</style>
+<script type="importmap">
+{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}
+</script>
+</head>
+<body>
+<div id="wrap">
+ <div class="load" id="load">3D 모델 불러오는 중…</div>
+ <div class="hint">드래그해서 돌려 보기</div>
+ <div class="bar" id="bar">
+  <button data-m="wave">인사</button>
+  <button data-m="walk">걷기</button>
+  <button data-m="jump">점프</button>
+  <button data-m="spin">한 바퀴</button>
+  <button data-m="cheer">신남</button>
+ </div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/GLTFLoader.js';
+import {OrbitControls} from 'three/addons/OrbitControls.js';
+
+const wrap=document.getElementById('wrap');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+wrap.prepend(renderer.domElement);
+
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(30,1,0.1,100);
+camera.position.set(3.4,3.6,14.5);
+scene.add(new THREE.HemisphereLight(0xffffff,0xc9d2c4,1.6));
+const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(4,8,6);key.castShadow=true;
+key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-4,right:4,top:4,bottom:-4});scene.add(key);
+const rim=new THREE.DirectionalLight(0xdfe9ff,0.9);rim.position.set(-5,4,-4);scene.add(rim);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(3,48),new THREE.ShadowMaterial({opacity:.18}));
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.target.set(0,2.35,0);controls.enableZoom=false;controls.enablePan=false;
+controls.minPolarAngle=0.9;controls.maxPolarAngle=1.75;controls.enableDamping=true;controls.update();
+
+function resize(){const w=wrap.clientWidth,h=wrap.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+addEventListener('resize',resize);new ResizeObserver(resize).observe(wrap);resize();
+
+const P={};let root;
+new GLTFLoader().load('desol.glb',g=>{
+ root=new THREE.Group();scene.add(root);
+ const m=g.scene;m.traverse(o=>{if(o.isMesh){o.castShadow=true;}});
+ root.add(m);
+ const get=n=>m.getObjectByName(n.replace(/ /g,'_'))||m.getObjectByName(n);
+ P.armL=get('Arm - screen left');P.armR=get('Arm - screen right');
+ P.legL=get('Leg - screen left');P.legR=get('Leg - screen right');
+ P.eyeL=get('Eye - screen left');P.eyeR=get('Eye - screen right');P.smile=get('Smile');
+ P.body=new THREE.Group();
+ // body parts (head block + face) move together for squash
+ ['Ivory inset core','Sky-blue logo wrap','Navy logo wrap'].forEach(n=>P[n]=get(n));
+ document.getElementById('load').remove();
+ if(FZ!==null){auto=false;mode=Q.get('m')||'idle';t0=0;dur=LEN[mode]||0;} else start('wave');
+});
+
+let mode='idle',t0=0,dur=0;
+const btns=[...document.querySelectorAll('#bar button')];
+const LEN={wave:2.6,walk:3.6,jump:1.5,spin:1.6,cheer:2.2};
+function start(m){mode=m;t0=clock.elapsedTime;dur=LEN[m]||0;btns.forEach(b=>b.classList.toggle('on',b.dataset.m===m));}
+btns.forEach(b=>b.onclick=()=>{auto=false;start(b.dataset.m)});
+let auto=true;const order=['wave','walk','jump','spin','cheer'];
+
+const clock=new THREE.Clock();
+const Q=new URLSearchParams(location.search);const FZ=Q.get('t');
+if(FZ!==null){Object.defineProperty(clock,'elapsedTime',{get:()=>+FZ});}
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const lerp=(a,b,k)=>a+(b-a)*k;
+function pose(){
+ const t=clock.elapsedTime,u=t-t0,k=dur?Math.min(u/dur,1):0;
+ // defaults
+ let y=0,ry=0,rz=0,sx=1,sy=1,aL=0,aR=0,aLx=0,aRx=0,lL=0,lR=0,lLz=0,lRz=0;
+ const breathe=Math.sin(t*2)*0.02;sy+=breathe;
+ // blink
+ const bl=(t%3.4)<0.12?0.15:1;
+ const env=Math.sin(Math.PI*Math.min(k*1.15,1)); // in-out envelope
+ if(mode==='wave'){const up=ease(Math.min(u/0.4,1))*(1-ease(Math.max(0,(k-.85)/.15)));
+  aR=up*(2.5+0.35*Math.sin(u*11));rz=-0.06*up;ry=-0.15*up;aL=-0.12*up;}
+ else if(mode==='walk'){const s=Math.sin(u*7)*env;
+  ry=-1.0*ease(Math.min(u/0.4,1))*(1-ease(Math.max(0,(k-.85)/.15)));
+  lL=0.55*s;lR=-0.55*s;aLx=-0.5*s;aRx=0.5*s;y=Math.abs(Math.cos(u*7))*0.12*env;rz=0.04*s;}
+ else if(mode==='jump'){
+  if(u<0.35){const c=ease(u/0.35);sy=1-0.14*c;sx=1+0.08*c;aL=-0.3*c;aR=0.3*c;}
+  else if(u<1.05){const p=(u-0.35)/0.7;y=1.0*Math.sin(Math.PI*p);sy=1+0.06*Math.sin(Math.PI*p);
+   aL=-1.9*Math.sin(Math.PI*p);aR=1.9*Math.sin(Math.PI*p);lL=-0.35*Math.sin(Math.PI*p);lR=-0.35*Math.sin(Math.PI*p);}
+  else if(u<1.5){const p=(u-1.05)/0.45;const s=Math.sin(Math.PI*p);sy=1-0.12*s;sx=1+0.07*s;}
+ }
+ else if(mode==='spin'){ry=Math.PI*2*ease(k);y=0.5*Math.sin(Math.PI*k);aL=-0.6*Math.sin(Math.PI*k);aR=0.6*Math.sin(Math.PI*k);}
+ else if(mode==='cheer'){const up=ease(Math.min(u/0.35,1))*(1-ease(Math.max(0,(k-.8)/.2)));
+  const b=Math.abs(Math.sin(u*8));aL=-(2.2+0.25*b)*up;aR=(2.2+0.25*b)*up;y=0.25*b*up;lLz=-0.12*up;lRz=0.12*up;}
+ if(dur&&k>=1){ if(auto){const i=(order.indexOf(mode)+1)%order.length;start(order[i]);} else {mode='idle';dur=0;btns.forEach(b=>b.classList.remove('on'));}}
+ if(!root)return;
+ root.position.y=y;root.rotation.y=ry;root.rotation.z=rz;root.scale.set(sx,sy,sx);
+ P.armL.rotation.set(aLx,0,aL);P.armR.rotation.set(aRx,0,aR);
+ P.legL.rotation.set(lL,0,lLz);P.legR.rotation.set(lR,0,lRz);
+ P.eyeL.scale.y=P.eyeR.scale.y=bl;
+}
+renderer.setAnimationLoop(()=>{pose();controls.update();renderer.render(scene,camera);});
+window.__desol={start,setAuto:v=>auto=v};
+</script>
+</body>
+</html>

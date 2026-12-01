@@ -118,11 +118,9 @@ function pose(){
  if(mode==='wave'){
   const inn=Math.min(u/0.6,1), out=Math.max(0,(k-.8)/.2);
   const up=ease(inn)*(1-ease(out));
-  const fl=(inn>0.3&&out<0.6)?1:0;   // palm turns over while the arm is moving fast, so the switch reads as part of the swing
-  const w=Math.sin((u-0.6)*8)*(u>0.6?1:0)*(1-ease(out));
-  aR=(Q.get('ar')? +Q.get('ar'):2.4)*up+0.08*w;
-  eR=-((Q.get('el')? +Q.get('el'):1.05)+0.25*w)*up;
-  hR=fl;
+  const w=Math.sin((u-0.6)*9)*(u>0.6?1:0)*(1-ease(out));
+  aR=(Q.get('ar')? +Q.get('ar'):2.6)*up+0.25*w;
+  aRx=(Q.get('ax')? +Q.get('ax'):0.5)*up;
   aL=-0.1*up; rz=-0.05*up; ry=-0.1*up;
   if(u<0.25){sy=1-0.04*Math.sin(Math.PI*u/0.25);}}
  else if(mode==='walk'){

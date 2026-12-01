@@ -6,7 +6,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://yes2su.github.io/hr-admin-portfolio/">
 <meta name="theme-color" content="#f7f7f2">
-<meta name="description" content="인사총무 실무자가 AI를 활용해 만든 업무관리 웹앱, 최종합격 안내 메일, 신입사원 온보딩 페이지, 웰컴키트 띠지, 주차할인 자동등록 웹앱">
+<meta name="description" content="인사총무 실무자가 AI를 활용해 만든 업무관리 웹앱, 최종합격 안내 메일, 신입사원 온보딩 페이지, 웰컴키트 띠지, 주차할인 자동등록 웹앱, 회사 마스코트 캐릭터 데솔">
 <title>HR × AI Works | 인사·총무 AI 작업물</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -112,6 +112,11 @@ ul.points span{color:var(--sub);font-size:14px}
 .gal figcaption{font-size:13.5px;color:var(--sub);margin-top:10px}
 .gal figcaption b{color:var(--ink);margin-right:6px}
 @media (max-width:760px){.sitemap,.gal{grid-template-columns:1fr}}
+.mrow{display:grid;grid-template-columns:1fr 2.2fr;gap:20px;align-items:stretch}
+.mrow .frame{display:flex;align-items:center;justify-content:center;padding:12px;margin:0}
+.mrow .frame img{max-height:460px;width:auto;max-width:100%}
+.mrow.use{grid-template-columns:2.15fr 1fr}
+@media (max-width:760px){.mrow,.mrow.use{grid-template-columns:1fr}}
 .pkrow{display:grid;grid-template-columns:3fr 2fr;gap:28px;align-items:center;margin-bottom:28px}
 .pkrow figure{margin:0}
 .pkrow .frame{padding:10px}
@@ -210,12 +215,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
 
 <nav class="tabs" aria-label="작업물 분류">
  <div class="wrap" role="tablist">
-  <button class="tab" role="tab" data-id="all">전체<small>5</small></button>
+  <button class="tab" role="tab" data-id="all">전체<small>6</small></button>
   <button class="tab" role="tab" data-id="webapp">업무관리 웹앱</button>
   <button class="tab" role="tab" data-id="mail">합격 안내 메일</button>
   <button class="tab" role="tab" data-id="onboarding">온보딩 페이지</button>
   <button class="tab" role="tab" data-id="welcome-kit">웰컴키트 띠지</button>
   <button class="tab" role="tab" data-id="parking">주차할인 자동등록</button>
+  <button class="tab" role="tab" data-id="mascot">마스코트 데솔</button>
  </div>
 </nav>
 
@@ -251,6 +257,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
   <button class="card" data-go="parking">
    <div class="thumb"><img src="works-parking-thumb.jpg" alt="업체 콘솔과 주차등록 웹앱 비교"></div>
    <div class="body"><div class="kind">WEB APP <span class="ai">Claude</span></div><h3>임직원 주차할인 자동등록 웹앱</h3><p>담당자가 수동으로 등록하던 주차할인을 임직원이 개인 코드로 직접 등록하도록 고안한 웹앱</p></div>
+  </button>
+  <button class="card" data-go="mascot">
+   <div class="thumb"><img src="works-mascot-kickoff.jpg" alt="하반기 킥오프 자료에 쓰인 데솔 캐릭터"></div>
+   <div class="body"><div class="kind">CHARACTER <span class="ai">Gemini · ChatGPT</span></div><h3>회사 마스코트 캐릭터 ‘데솔’</h3><p>웰컴키트 띠지용으로 만든 캐릭터가 마케팅팀 전사 자료에 이어서 쓰이며 마스코트처럼 자리 잡음</p></div>
   </button>
  </div>
 </section>
@@ -499,6 +509,28 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
  <p class="note">업체 시스템 주소와 계정 정보는 보안상 공개하지 않습니다.</p>
 </section>
 
+<!-- MASCOT -->
+<section class="panel" id="p-mascot" role="tabpanel" hidden>
+ <div class="sec-head"><span class="no">06</span><h2>회사 마스코트 캐릭터 ‘데솔’</h2></div>
+ <p class="intro">웰컴키트 띠지를 만들면서 회사 캐릭터 ‘데솔’을 직접 디자인했습니다. Gemini로 캐릭터 시안을 만들고 ChatGPT로 다듬어 완성했습니다. 이후 마케팅팀이 하반기 킥오프, 설 명절 인사 등 전사 자료에 데솔을 계속 사용하고 있습니다. 회사가 공식 마스코트로 공지한 것은 아니지만, 지금은 마스코트처럼 쓰이고 있습니다.</p>
+ <dl class="meta">
+  <div><dt>사용 AI</dt><dd>Gemini · ChatGPT</dd></div>
+  <div><dt>직접 한 부분</dt><dd>캐릭터 디자인 · 띠지 적용</dd></div>
+  <div><dt>활용</dt><dd>마케팅팀 전사 자료</dd></div>
+ </dl>
+ <div class="mrow">
+  <div class="frame mchar"><img src="works-mascot-desol.png" alt="데솔 캐릭터"></div>
+  <div class="frame"><img src="works-band-mockup.jpg" alt="데솔이 처음 쓰인 웰컴키트 띠지"></div>
+ </div>
+ <p class="cap">데솔 캐릭터와 처음 적용한 웰컴키트 띠지</p>
+ <h3 class="sub">다른 부서의 활용</h3>
+ <div class="mrow use">
+  <div class="frame"><img src="works-mascot-kickoff.jpg" alt="2026 하반기 킥오프 자료"></div>
+  <div class="frame"><img src="works-mascot-newyear.jpg" alt="설 명절 인사 카드"></div>
+ </div>
+ <p class="cap">마케팅팀 전사 자료: 2026 하반기 킥오프(왼쪽), 설 명절 인사(오른쪽)</p>
+</section>
+
 </main>
 
 <footer>
@@ -507,7 +539,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
 
 <script>
 (function(){
- var ids=['all','webapp','mail','onboarding','welcome-kit','parking'];
+ var ids=['all','webapp','mail','onboarding','welcome-kit','parking','mascot'];
  var tabs=[].slice.call(document.querySelectorAll('.tab'));
  function show(id,scroll){
   if(ids.indexOf(id)<0) id='all';

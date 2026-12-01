@@ -69,14 +69,14 @@ new GLTFLoader().load('desol.glb',g=>{
  const m=g.scene;m.traverse(o=>{if(o.isMesh){o.castShadow=true;}});
  root.add(m);
  const get=n=>m.getObjectByName(n.replace(/ /g,'_'))||m.getObjectByName(n);
- P.armL=get('Arm - screen left');P.armR=get('Arm - screen right');
+ P.armL=get('Arm - screen left');P.armR=get('Arm - screen right');P.armL.rotation.order=P.armR.rotation.order='ZYX';
  P.legL=get('Leg - screen left');P.legR=get('Leg - screen right');
  P.eyeL=get('Eye - screen left');P.eyeR=get('Eye - screen right');P.smile=get('Smile');
  // simple elbow: bend the lower half of each one-piece arm around a mid point (soft weights, like a 2-bone skin)
  [P.armL,P.armR].forEach(arm=>{const mesh=arm.isMesh?arm:arm.children.find(c=>c.isMesh);const g=mesh.geometry;
   const pos=g.attributes.position, nor=g.attributes.normal;let ymin=0;for(let i=0;i<pos.count;i++)ymin=Math.min(ymin,pos.getY(i));
-  const ye=ymin*0.4;let sx=0,n=0;for(let i=0;i<pos.count;i++){if(Math.abs(pos.getY(i)-ye)<0.08){sx+=pos.getX(i);n++;}}
-  arm.userData.rig={mesh,g,base:pos.array.slice(),nbase:nor?nor.array.slice():null,ye,xe:n?sx/n:0,ymin,cur:0};});
+  const ye=ymin*0.45;let sx=0,sz=0,n=0;for(let i=0;i<pos.count;i++){if(Math.abs(pos.getY(i)-ye)<0.08){sx+=pos.getX(i);sz+=pos.getZ(i);n++;}}
+  arm.userData.rig={mesh,g,base:pos.array.slice(),nbase:nor?nor.array.slice():null,ye,xe:n?sx/n:0,ze:n?sz/n:0,ymin,cur:0};});
  P.body=new THREE.Group();
  // body parts (head block + face) move together for squash
  ['Ivory inset core','Sky-blue logo wrap','Navy logo wrap'].forEach(n=>P[n]=get(n));
@@ -96,27 +96,30 @@ const Q=new URLSearchParams(location.search);const FZ=Q.get('t');
 if(FZ!==null){Object.defineProperty(clock,'elapsedTime',{get:()=>+FZ});}
 const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
 const lerp=(a,b,k)=>a+(b-a)*k;
+// elbow flexion: the forearm folds FORWARD (toward the chest side, +z) like a real elbow,
+// spread over a long soft zone so the surface bends smoothly instead of kinking
 function bend(arm,th){const r=arm.userData.rig;if(!r||Math.abs(th-r.cur)<1e-4)return;r.cur=th;
  const p=r.g.attributes.position.array,nn=r.g.attributes.normal?r.g.attributes.normal.array:null,b=r.base,nb=r.nbase;
- const lo=r.ye+0.1,hi=r.ye-0.3;
- for(let i=0;i<b.length;i+=3){const x=b[i],y=b[i+1];let w=(lo-y)/(lo-hi);w=w<0?0:w>1?1:w;w=w*w*(3-2*w);const a=th*w,c=Math.cos(a),s=Math.sin(a);
-  const dx=x-r.xe,dy=y-r.ye;p[i]=r.xe+dx*c-dy*s;p[i+1]=r.ye+dx*s+dy*c;p[i+2]=b[i+2];
-  if(nn){const nx=nb[i],ny=nb[i+1];nn[i]=nx*c-ny*s;nn[i+1]=nx*s+ny*c;nn[i+2]=nb[i+2];}}
+ const lo=r.ye+0.22,hi=r.ye-0.38;
+ for(let i=0;i<b.length;i+=3){const y=b[i+1],z=b[i+2];let w=(lo-y)/(lo-hi);w=w<0?0:w>1?1:w;w=w*w*(3-2*w);
+  const a=-th*w,c=Math.cos(a),s=Math.sin(a);const dy=y-r.ye,dz=z-r.ze;
+  p[i]=b[i];p[i+1]=r.ye+dy*c-dz*s;p[i+2]=r.ze+dy*s+dz*c;
+  if(nn){const ny=nb[i+1],nz=nb[i+2];nn[i]=nb[i];nn[i+1]=ny*c-nz*s;nn[i+2]=ny*s+nz*c;}}
  r.g.attributes.position.needsUpdate=true;if(nn)r.g.attributes.normal.needsUpdate=true;r.g.computeBoundingSphere();}
 function pose(){
  const t=clock.elapsedTime,u=t-t0,k=dur?Math.min(u/dur,1):0;
  // defaults
- let y=0,ry=0,rz=0,sx=1,sy=1,aL=0,aR=0,aLx=0,aRx=0,eL=0,eR=0,ftL=0,ftR=0,lL=0,lR=0,lLz=0,lRz=0;
+ let y=0,ry=0,rz=0,sx=1,sy=1,aL=0,aR=0,aLx=0,aRx=0,eL=0,eR=0,tL=0,tR=0,ftL=0,ftR=0,lL=0,lR=0,lLz=0,lRz=0;
  const breathe=Math.sin(t*2)*0.02;sy+=breathe;
  // blink
  const bl=(t%3.4)<0.12?0.15:1;
  const env=Math.sin(Math.PI*Math.min(k*1.15,1)); // in-out envelope
  if(mode==='wave'){
-  // shoulder lifts the upper arm out to the side, elbow brings the forearm up, the wave comes from the elbow
-  const inn=Math.min(u/0.5,1), out=Math.max(0,(k-.82)/.18);
-  const up=(inn<1? ease(inn)*(1+0.06*Math.sin(Math.PI*inn)) : 1)*(1-ease(out));
-  const w=Math.sin((u-0.5)*9)*(u>0.5?1:0)*(1-ease(out));
-  aR=1.45*up; eR=(1.55+0.35*w)*up; aL=-0.12*up; rz=-0.05*up; ry=-0.15*up; y=0.02*Math.abs(w);
+  const inn=Math.min(u/0.55,1), out=Math.max(0,(k-.8)/.2);
+  const up=ease(inn)*(1-ease(out));
+  const w=Math.sin((u-0.55)*8)*(u>0.55?1:0)*(1-ease(out));
+  aR=1.35*up; tR=1.45*up; eR=(1.35+0.3*w)*up;   // upper arm out, rotated so the elbow folds upward, hand waves from the elbow
+  aL=-0.1*up; rz=-0.05*up; ry=-0.12*up;
   if(u<0.25){sy=1-0.04*Math.sin(Math.PI*u/0.25);}}
  else if(mode==='walk'){
   const turn=ease(Math.min(u/0.45,1))*(1-ease(Math.max(0,(k-.85)/.15)));
@@ -137,12 +140,12 @@ function pose(){
   const inn=Math.min(u/0.4,1), out=Math.max(0,(k-.8)/.2);
   const up=ease(inn)*(1-ease(out));
   const hop=Math.abs(Math.sin((u-0.4)*7))*(u>0.4?1:0)*(1-ease(out));
-  aL=-(1.45+0.12*hop)*up; aR=(1.45+0.12*hop)*up; eL=-(1.45+0.2*hop)*up; eR=(1.45+0.2*hop)*up;
+  aL=-(1.3+0.1*hop)*up; aR=(1.3+0.1*hop)*up; tL=tR=1.45*up; eL=eR=(1.3+0.15*hop)*up;
   y=0.35*hop; sy=1+0.04*hop; lLz=-0.08*up; lRz=0.08*up;}
  if(dur&&k>=1){ if(auto){const i=(order.indexOf(mode)+1)%order.length;start(order[i]);} else {mode='idle';dur=0;btns.forEach(b=>b.classList.remove('on'));}}
  if(!root)return;
  root.position.y=y;root.rotation.y=ry;root.rotation.z=rz;root.scale.set(sx,sy,sx);
- P.armL.rotation.set(aLx,0,aL); P.armR.rotation.set(aRx,0,aR); bend(P.armL,eL); bend(P.armR,eR);
+ P.armL.rotation.set(aLx,-tL,aL); P.armR.rotation.set(aRx,tR,aR); bend(P.armL,Math.abs(eL)); bend(P.armR,Math.abs(eR));
  P.legL.rotation.set(lL,ftL,lLz);P.legR.rotation.set(lR,ftR,lRz);
  P.eyeL.scale.y=P.eyeR.scale.y=bl;
 }

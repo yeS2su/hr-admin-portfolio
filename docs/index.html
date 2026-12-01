@@ -231,11 +231,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
  <div class="wrap" role="tablist">
   <button class="tab" role="tab" data-id="all">전체<small>6</small></button>
   <button class="tab" role="tab" data-id="webapp">업무관리 웹앱</button>
+  <button class="tab" role="tab" data-id="mascot">마스코트 데솔</button>
   <button class="tab" role="tab" data-id="mail">합격 안내 메일</button>
   <button class="tab" role="tab" data-id="onboarding">온보딩 페이지</button>
   <button class="tab" role="tab" data-id="welcome-kit">웰컴키트 띠지</button>
   <button class="tab" role="tab" data-id="parking">주차할인 자동등록</button>
-  <button class="tab" role="tab" data-id="mascot">마스코트 데솔</button>
  </div>
 </nav>
 
@@ -256,6 +256,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
    <div class="thumb"><img src="works-hr-admin-hero.jpg" alt="HR-Admin 프로젝트 소개 화면"></div>
    <div class="body"><div class="kind">WEB APP <span class="ai">ChatGPT · Codex</span></div><h3>HR-Admin 업무관리 웹앱</h3><p>엑셀 파일에 흩어져 있던 업무일지·채용·자산 관리를 한 화면으로 모은 웹앱</p></div>
   </button>
+  <button class="card" data-go="mascot">
+   <div class="thumb"><img src="works-mascot-meeting.jpg" alt="데솔과 구름이 캐릭터"></div>
+   <div class="body"><div class="kind">CHARACTER <span class="ai">Gemini · ChatGPT</span></div><h3>회사 캐릭터 ‘데솔’ 제작</h3><p>회사 로고에서 출발해 직접 만든 캐릭터. 마케팅팀 전사 자료 등 사내 여러 곳에 쓰이고 있음</p></div>
+  </button>
   <button class="card" data-go="mail">
    <div class="thumb"><img src="works-mail-after.jpg" alt="리디자인한 최종합격 안내 메일"></div>
    <div class="body"><div class="kind">EMAIL DESIGN <span class="ai">Claude</span></div><h3>최종합격 안내 메일 리디자인</h3><p>회사 캐릭터를 활용하고 입사 정보와 구비 서류를 구분해 합격 안내 메일을 수정</p></div>
@@ -271,10 +275,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
   <button class="card" data-go="parking">
    <div class="thumb"><img src="works-parking-thumb.jpg" alt="업체 콘솔과 주차등록 웹앱 비교"></div>
    <div class="body"><div class="kind">WEB APP <span class="ai">Claude</span></div><h3>임직원 주차할인 자동등록 웹앱</h3><p>담당자가 수동으로 등록하던 주차할인을 임직원이 개인 코드로 직접 등록하도록 고안한 웹앱</p></div>
-  </button>
-  <button class="card" data-go="mascot">
-   <div class="thumb"><img src="works-mascot-meeting.jpg" alt="데솔과 구름이 캐릭터"></div>
-   <div class="body"><div class="kind">CHARACTER <span class="ai">Gemini · ChatGPT</span></div><h3>회사 캐릭터 ‘데솔’ 제작</h3><p>회사 로고에서 출발해 직접 만든 캐릭터. 마케팅팀 전사 자료 등 사내 여러 곳에 쓰이고 있음</p></div>
   </button>
  </div>
 </section>
@@ -305,9 +305,54 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
  <p class="note">동작 시연 영상과 메뉴별 상세 화면은 상세 페이지에서 볼 수 있습니다. 모든 화면은 가상 데이터로 구성했습니다.</p>
 </section>
 
+<!-- MASCOT -->
+<section class="panel" id="p-mascot" role="tabpanel" hidden>
+ <div class="sec-head"><span class="no">02</span><h2>회사 캐릭터 ‘데솔’ 제작</h2></div>
+ <p class="intro">공지문이나 안내물 등 여러 곳에 쓸 수 있는 회사 캐릭터가 있으면 좋겠다고 생각해 직접 만들었습니다. 회사 로고에서 출발해 초기 시안을 거쳐 메인 캐릭터 ‘데솔’을 완성했고, 회사가 클라우드를 다루는 점을 살려 친구 캐릭터 ‘구름이’도 함께 만들었습니다. Gemini로 시안을 만들고 ChatGPT로 다듬었습니다. 사내 교육 영상과 행사 영상 등에 활용할 수 있도록 3D 모델로도 제작했습니다. 이후 데솔은 마케팅팀 전사 자료를 비롯해 사내 여러 곳에 쓰이고 있습니다. 회사가 공식 마스코트로 공지한 것은 아니지만, 지금은 마스코트처럼 쓰이고 있습니다.</p>
+ <dl class="meta">
+  <div><dt>사용 AI</dt><dd>Gemini · ChatGPT</dd></div>
+  <div><dt>직접 한 부분</dt><dd>캐릭터 기획 · 디자인 · 3D 모델링</dd></div>
+  <div><dt>캐릭터</dt><dd>데솔(메인) · 구름이</dd></div>
+ </dl>
+
+ <h3 class="sub">제작 과정</h3>
+ <div class="mproc">
+  <figure><div class="frame"><img src="works-mascot-logo.jpg" alt="회사 로고"></div><figcaption><b>1. 회사 로고</b>로고의 S 형태를 몸통으로 삼음</figcaption></figure>
+  <i>→</i>
+  <figure><div class="frame"><img src="works-mascot-desol.png" alt="초기 시안"></div><figcaption><b>2. 초기 시안</b>얼굴과 팔다리를 붙여 캐릭터로 만듦</figcaption></figure>
+  <i>→</i>
+  <figure><div class="frame"><img src="works-mascot-desol-wave.jpg" alt="완성본 데솔"></div><figcaption><b>3. 완성본 ‘데솔’</b>비율과 색을 다듬어 완성</figcaption></figure>
+ </div>
+
+ <h3 class="sub">3D 모델</h3>
+ <div class="m3d"><iframe src="desol-3d.html?v=4" title="데솔 3D 모델" loading="lazy"></iframe></div>
+ <p class="cap">사내 교육 영상과 행사 영상 등에 활용할 수 있도록 데솔을 3D 모델로 제작했습니다. 팔다리를 분리해 만들어 웹에서 바로 동작을 재생할 수 있고, 드래그하면 돌려 볼 수 있습니다.</p>
+
+ <h3 class="sub">캐릭터</h3>
+ <div class="mchars">
+  <div class="frame"><img src="works-mascot-desol-hi.jpg" alt="데솔 인사 포즈"></div>
+  <div class="frame"><img src="works-mascot-desol-idea.jpg" alt="데솔 아이디어 포즈"></div>
+  <div class="frame"><img src="works-mascot-desol-check.jpg" alt="데솔 확인 포즈"></div>
+  <div class="frame"><img src="works-mascot-cup.jpg" alt="데솔 컵 포즈"></div>
+  <div class="frame"><img src="works-mascot-cloud.jpg" alt="구름이"></div>
+ </div>
+ <p class="cap">안내물 용도에 맞춰 만든 데솔의 여러 포즈와 친구 캐릭터 구름이(오른쪽 끝)</p>
+
+ <h3 class="sub">활용</h3>
+ <div class="muse">
+  <figure class="wide"><div class="frame"><img src="works-mascot-kickoff.jpg" alt="2026 하반기 킥오프 자료"></div><figcaption>마케팅팀 2026 하반기 킥오프 자료</figcaption></figure>
+  <figure><div class="frame"><img src="works-mascot-newyear.jpg" alt="설 명절 인사 카드"></div><figcaption>마케팅팀 설 명절 인사</figcaption></figure>
+  <figure class="wide"><div class="frame"><img src="works-mascot-meeting.jpg" alt="회의실의 데솔과 구름이"></div><figcaption>데솔과 구름이 활용 이미지</figcaption></figure>
+  <figure><div class="frame"><img src="works-mascot-poster.jpg" alt="화장실 안내 포스터"></div><figcaption>사내 환경 안내 포스터</figcaption></figure>
+  <figure class="wide"><div class="frame"><img src="works-mascot-lobby.jpg" alt="로비 연출 이미지"></div><figcaption>사옥 로비 연출 이미지</figcaption></figure>
+  <figure><div class="frame"><img src="works-mascot-car.jpg" alt="주차등록 웹앱 이미지"></div><figcaption>임직원 주차등록 웹앱</figcaption></figure>
+  <figure class="full"><div class="frame"><img src="works-band-mockup.jpg" alt="웰컴키트 띠지"></div><figcaption>웰컴키트 띠지</figcaption></figure>
+ </div>
+</section>
+
 <!-- MAIL -->
 <section class="panel" id="p-mail" role="tabpanel" hidden>
- <div class="sec-head"><span class="no">02</span><h2>최종합격 안내 메일 리디자인</h2></div>
+ <div class="sec-head"><span class="no">03</span><h2>최종합격 안내 메일 리디자인</h2></div>
  <p class="intro">기존 합격 안내 메일에 회사 캐릭터를 넣고, 인사말과 입사 정보, 구비 서류를 구분했습니다.</p>
  <dl class="meta">
   <div><dt>대상</dt><dd>최종 합격자</dd></div>
@@ -343,7 +388,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
 
 <!-- ONBOARDING -->
 <section class="panel" id="p-onboarding" role="tabpanel" hidden>
- <div class="sec-head"><span class="no">03</span><h2>신입사원 온보딩 페이지</h2></div>
+ <div class="sec-head"><span class="no">04</span><h2>신입사원 온보딩 페이지</h2></div>
  <p class="intro">인수인계받은 방식대로 진행하던 <mark>약 10분간의 구두 OT를 보완</mark>하기 위해 제작한 노션 온보딩 페이지입니다. 입사 첫날 절차부터 수습기간, 회사생활 제도, 자주 묻는 질문까지 입사자가 필요할 때 <mark>직접 확인할 수 있도록</mark> 정리했습니다.</p>
  <dl class="meta">
   <div><dt>사용 AI</dt><dd>Claude</dd></div>
@@ -432,7 +477,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
 
 <!-- WELCOME KIT -->
 <section class="panel" id="p-welcome-kit" role="tabpanel" hidden>
- <div class="sec-head"><span class="no">04</span><h2>웰컴키트 포장 띠지</h2></div>
+ <div class="sec-head"><span class="no">05</span><h2>웰컴키트 포장 띠지</h2></div>
  <p class="intro">신규 입사자에게 전달하는 웰컴키트 박스에 두르는 띠지입니다. 회사 캐릭터와 ‘WELCOME KIT’ 문구로 환영 인사를 담았습니다.</p>
  <dl class="meta">
   <div><dt>사용 AI</dt><dd>Google Nano Banana</dd></div>
@@ -449,7 +494,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
 
 <!-- PARKING -->
 <section class="panel" id="p-parking" role="tabpanel" hidden>
- <div class="sec-head"><span class="no">05</span><h2>임직원 주차할인 자동등록 웹앱</h2></div>
+ <div class="sec-head"><span class="no">06</span><h2>임직원 주차할인 자동등록 웹앱</h2></div>
  <p class="intro">주차할인은 업체 관리자 계정으로 로그인해야만 등록할 수 있어, 임직원이 요청할 때마다 담당자가 대신 등록해 왔습니다. 업체 시스템이 내부적으로 사용하는 API를 확인해 연결하고, 임직원이 개인 코드와 차량번호만 입력하면 로그인 없이 직접 등록하도록 웹앱을 만들었습니다. 코드 작성은 Claude와 함께 진행했고, 차량 조회와 할인 적용이 실제로 동작하는지 확인했습니다.</p>
  <dl class="meta">
   <div><dt>사용 AI</dt><dd>Claude</dd></div>
@@ -523,50 +568,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
  <p class="note">업체 시스템 주소와 계정 정보는 보안상 공개하지 않습니다.</p>
 </section>
 
-<!-- MASCOT -->
-<section class="panel" id="p-mascot" role="tabpanel" hidden>
- <div class="sec-head"><span class="no">06</span><h2>회사 캐릭터 ‘데솔’ 제작</h2></div>
- <p class="intro">공지문이나 안내물 등 여러 곳에 쓸 수 있는 회사 캐릭터가 있으면 좋겠다고 생각해 직접 만들었습니다. 회사 로고에서 출발해 초기 시안을 거쳐 메인 캐릭터 ‘데솔’을 완성했고, 회사가 클라우드를 다루는 점을 살려 친구 캐릭터 ‘구름이’도 함께 만들었습니다. Gemini로 시안을 만들고 ChatGPT로 다듬었습니다. 이후 데솔은 마케팅팀 전사 자료를 비롯해 사내 여러 곳에 쓰이고 있습니다. 회사가 공식 마스코트로 공지한 것은 아니지만, 지금은 마스코트처럼 쓰이고 있습니다.</p>
- <dl class="meta">
-  <div><dt>사용 AI</dt><dd>Gemini · ChatGPT</dd></div>
-  <div><dt>직접 한 부분</dt><dd>캐릭터 기획 · 디자인 · 포즈 제작</dd></div>
-  <div><dt>캐릭터</dt><dd>데솔(메인) · 구름이</dd></div>
- </dl>
-
- <h3 class="sub">제작 과정</h3>
- <div class="mproc">
-  <figure><div class="frame"><img src="works-mascot-logo.jpg" alt="회사 로고"></div><figcaption><b>1. 회사 로고</b>로고의 S 형태를 몸통으로 삼음</figcaption></figure>
-  <i>→</i>
-  <figure><div class="frame"><img src="works-mascot-desol.png" alt="초기 시안"></div><figcaption><b>2. 초기 시안</b>얼굴과 팔다리를 붙여 캐릭터로 만듦</figcaption></figure>
-  <i>→</i>
-  <figure><div class="frame"><img src="works-mascot-desol-wave.jpg" alt="완성본 데솔"></div><figcaption><b>3. 완성본 ‘데솔’</b>비율과 색을 다듬어 완성</figcaption></figure>
- </div>
-
- <h3 class="sub">캐릭터</h3>
- <div class="mchars">
-  <div class="frame"><img src="works-mascot-desol-hi.jpg" alt="데솔 인사 포즈"></div>
-  <div class="frame"><img src="works-mascot-desol-idea.jpg" alt="데솔 아이디어 포즈"></div>
-  <div class="frame"><img src="works-mascot-desol-check.jpg" alt="데솔 확인 포즈"></div>
-  <div class="frame"><img src="works-mascot-cup.jpg" alt="데솔 컵 포즈"></div>
-  <div class="frame"><img src="works-mascot-cloud.jpg" alt="구름이"></div>
- </div>
- <p class="cap">안내물 용도에 맞춰 만든 데솔의 여러 포즈와 친구 캐릭터 구름이(오른쪽 끝)</p>
-
- <h3 class="sub">3D 모델</h3>
- <div class="m3d"><iframe src="desol-3d.html?v=3" title="데솔 3D 모델" loading="lazy"></iframe></div>
- <p class="cap">온보딩 영상에 쓰려고 여러 차례 수정해 만든 데솔 3D 모델입니다. 팔다리가 분리된 구조라 웹에서 인사·걷기·점프 동작을 바로 재생하며, 드래그하면 돌려 볼 수 있습니다.</p>
-
- <h3 class="sub">활용</h3>
- <div class="muse">
-  <figure class="wide"><div class="frame"><img src="works-mascot-kickoff.jpg" alt="2026 하반기 킥오프 자료"></div><figcaption>마케팅팀 2026 하반기 킥오프 자료</figcaption></figure>
-  <figure><div class="frame"><img src="works-mascot-newyear.jpg" alt="설 명절 인사 카드"></div><figcaption>마케팅팀 설 명절 인사</figcaption></figure>
-  <figure class="wide"><div class="frame"><img src="works-mascot-meeting.jpg" alt="회의실의 데솔과 구름이"></div><figcaption>데솔과 구름이 활용 이미지</figcaption></figure>
-  <figure><div class="frame"><img src="works-mascot-poster.jpg" alt="화장실 안내 포스터"></div><figcaption>사내 환경 안내 포스터</figcaption></figure>
-  <figure class="wide"><div class="frame"><img src="works-mascot-lobby.jpg" alt="로비 연출 이미지"></div><figcaption>사옥 로비 연출 이미지</figcaption></figure>
-  <figure><div class="frame"><img src="works-mascot-car.jpg" alt="주차등록 웹앱 이미지"></div><figcaption>임직원 주차등록 웹앱</figcaption></figure>
-  <figure class="full"><div class="frame"><img src="works-band-mockup.jpg" alt="웰컴키트 띠지"></div><figcaption>웰컴키트 띠지</figcaption></figure>
- </div>
-</section>
 
 </main>
 
@@ -576,7 +577,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
 
 <script>
 (function(){
- var ids=['all','webapp','mail','onboarding','welcome-kit','parking','mascot'];
+ var ids=['all','webapp','mascot','mail','onboarding','welcome-kit','parking'];
  var tabs=[].slice.call(document.querySelectorAll('.tab'));
  function show(id,scroll){
   if(ids.indexOf(id)<0) id='all';

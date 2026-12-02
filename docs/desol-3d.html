@@ -29,6 +29,7 @@ canvas:active{cursor:grabbing}
   <button data-m="walk">걷기</button>
   <button data-m="jump">점프</button>
   <button data-m="spin">한 바퀴</button>
+  <button data-m="cheer">신남</button>
  </div>
 </div>
 <script type="module">
@@ -87,19 +88,19 @@ new GLTFLoader().load('desol.glb',g=>{
 
 let mode='idle',t0=0,dur=0;
 const btns=[...document.querySelectorAll('#bar button')];
-const LEN={wave:2.6,walk:3.6,jump:1.5,spin:1.6,cheer:2.2};
+const LEN={wave:2.6,walk:3.6,jump:1.5,spin:1.6,cheer:2.6};
 function start(m){mode=m;t0=clock.elapsedTime;dur=LEN[m]||0;btns.forEach(b=>b.classList.toggle('on',b.dataset.m===m));}
 btns.forEach(b=>b.onclick=()=>{auto=false;start(b.dataset.m)});
-let auto=true;const order=['wave','walk','jump','spin'];
+let auto=true;const order=['wave','walk','jump','spin','cheer'];
 
 const clock=new THREE.Clock();
 const Q=new URLSearchParams(location.search);const FZ=Q.get('t');
 if(FZ!==null){Object.defineProperty(clock,'elapsedTime',{get:()=>+FZ});}
 const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const LEGZ=Q.get('lz')? +Q.get('lz'):1.12; // leg depth matches its front width
 const lerp=(a,b,k)=>a+(b-a)*k;
-// The model's arms are flat front-facing shapes, so all arm motion stays in the front plane:
-// shoulder lifts the arm sideways, a soft elbow curves the forearm up, and the hand turns over
-// (mirrored across the arm) so the open palm faces front with the thumb toward the head.
+// Raised arms swing forward and up around the shoulder (x axis), so the arm keeps its shape
+// and the thumb, on the inner side of the hand, stays toward the head.
 function bend(arm,th){const r=arm.userData.rig;if(!r||Math.abs(th-r.cur)<1e-4)return;r.cur=th;
  const p=r.g.attributes.position.array,nn=r.g.attributes.normal?r.g.attributes.normal.array:null,b=r.base,nb=r.nbase;
  const lo=r.ye+0.38,hi=r.ye-0.42;
@@ -138,11 +139,22 @@ function pose(){
   else if(u<1.5){const p=(u-1.05)/0.45;const s=Math.sin(Math.PI*p);sy=1-0.12*s;sx=1+0.07*s;}
  }
  else if(mode==='spin'){ry=Math.PI*2*ease(k);y=0.5*Math.sin(Math.PI*k);aL=-0.6*Math.sin(Math.PI*k);aR=0.6*Math.sin(Math.PI*k);}
+ else if(mode==='cheer'){
+  // both arms reach forward and up (same path as the wave), then shake while hopping
+  const inn=Math.min(u/0.45,1), out=Math.max(0,(k-.82)/.18);
+  const up=ease(inn)*(1-ease(out));
+  const live=(u>0.45?1:0)*(1-ease(out));
+  const sh=Math.sin((u-0.45)*14)*live;
+  aRx=aLx=-2.75*up;
+  aR=0.45*up+0.25*sh; aL=-(0.45*up+0.25*sh);
+  const hop=Math.abs(Math.sin((u-0.45)*Math.PI*2.6))*live;
+  y=0.32*hop; sy=1+0.05*hop-(u<0.3?0.08*Math.sin(Math.PI*u/0.3):0); sx=1-0.03*hop;
+  lL=lR=-0.15*hop; rz=0.04*sh;}
  if(dur&&k>=1){ if(auto){const i=(order.indexOf(mode)+1)%order.length;start(order[i]);} else {mode='idle';dur=0;btns.forEach(b=>b.classList.remove('on'));}}
  if(!root)return;
  root.position.y=y;root.rotation.y=ry;root.rotation.z=rz;root.scale.set(sx,sy,sx);
  P.armL.rotation.set(aLx,0,aL); P.armR.rotation.set(aRx,0,aR); bend(P.armL,eL); bend(P.armR,eR); P.armR.scale.x=1-2*hR; P.armL.scale.x=1-2*hL;
- P.legL.rotation.set(lL,ftL,lLz);P.legR.rotation.set(lR,ftR,lRz);
+ P.legL.scale.z=P.legR.scale.z=LEGZ; P.legL.rotation.set(lL,ftL,lLz);P.legR.rotation.set(lR,ftR,lRz);
  P.eyeL.scale.y=P.eyeR.scale.y=bl;
 }
 renderer.setAnimationLoop(()=>{if(FZ===null)clock.getElapsedTime();pose();controls.update();renderer.render(scene,camera);});

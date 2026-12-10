@@ -147,6 +147,11 @@ ul.points span{color:var(--ink2);font-size:15px}
 .pgal .frame img{max-height:620px}
 .pgal .full .frame img{max-height:460px}
 .pgal .full .frame img.tall{max-height:640px}
+.band{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px;align-items:center}
+.band figcaption{font-size:14px;color:var(--ink2);margin-top:8px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.trio .frame{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:8px;background:var(--bg)}
+.trio .frame img{max-height:100%;width:auto}
 .pkrow{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px;align-items:center;margin-bottom:32px}
 .pkrow .frame{padding:8px}
 .pkrow .frame.phone{height:520px}
@@ -200,7 +205,7 @@ footer a:hover{color:var(--ink)}
  .row .im img{height:240px}
  .panel:not(#p-all){margin-left:0;border-left:0;padding:32px var(--g) 80px}
  .sec-head .no{position:static;display:block;width:auto;padding:0;margin-bottom:8px;font-size:48px}
- .meta,.ba,.two,.gal,.sitemap,.pgal,.muse,.experience-grid,.pkrow,.pkrow.wide .pktext{grid-template-columns:minmax(0,1fr)}
+ .band,.meta,.ba,.two,.gal,.sitemap,.pgal,.muse,.experience-grid,.pkrow,.pkrow.wide .pktext{grid-template-columns:minmax(0,1fr)}
  .meta div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
  .mproc,.arch{flex-direction:column}.mproc i,.arch i{transform:rotate(90deg);margin:0}
  .mchars{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -223,7 +228,7 @@ footer a:hover{color:var(--ink)}
  <div class="hero-txt">
   <p class="who">인사·총무 실무자의 AI 작업물</p>
   <h1>HR × AI<br>Works</h1>
-  <p class="lead">엑셀에 흩어진 업무 기록을 모은 웹앱부터 직접 만든 회사 캐릭터, 합격 안내 메일, 신입사원 온보딩 페이지까지 6가지를 모았습니다</p>
+  <p class="lead">인사총무팀으로 근무하며 제작한 AI 결과물들을 담았습니다</p>
   <div class="hero-actions"><a class="btn" href="#works">작업물 보기</a></div>
  </div>
  <div class="field">
@@ -488,9 +493,10 @@ footer a:hover{color:var(--ink)}
  </dl>
  <h3 class="sub">웰컴키트 포장 띠지</h3>
 <div class="experience"><div class="experience-heading"><h3>입사 환영 콘텐츠</h3></div><div class="experience-grid"><section><h4>추진 배경</h4><p>신규 입사자에게 전달하는 박스에 회사 캐릭터와 환영 문구를 넣고자 띠지 정면을 디자인했습니다.</p></section><section><h4>수행 내용</h4><p>회사 캐릭터와 WELCOME KIT 문구를 중심으로 구성했습니다. 시안 제작에 Google Nano Banana를 활용했습니다.</p></section></div></div>
- <div class="frame"><img src="works-band-mockup.jpg" alt="웰컴키트 박스에 띠지를 두른 모습"></div>
- <p class="cap">웰컴키트 박스 적용</p>
- <div class="frame"><img src="works-band-flat.jpg" alt="웰컴키트 띠지 디자인"></div>
+ <div class="band">
+  <figure><div class="frame"><img src="works-band-mockup.jpg" alt="웰컴키트 박스에 띠지를 두른 모습"></div><figcaption>웰컴키트 박스 적용</figcaption></figure>
+  <figure><div class="frame"><img src="works-band-flat.jpg" alt="웰컴키트 띠지 전개도"></div><figcaption>띠지 전개도</figcaption></figure>
+ </div>
  <h3 class="sub">2026 연말 이벤트</h3>
  <div class="pgal">
   <figure><div class="frame"><img src="works-poster-xmas-dj.jpg" alt="DATASOLUTION CHRISTMAS 포스터"></div><figcaption><b>DATASOLUTION CHRISTMAS</b>감사 편지, 2027 소원 쓰기, 즉석사진 이벤트 안내</figcaption></figure>
@@ -502,7 +508,7 @@ footer a:hover{color:var(--ink)}
  </div>
  <h3 class="sub">사내 시설 안내</h3>
  <div class="pgal">
-  <figure class="full"><div class="frame"><img src="works-mascot-poster.jpg" alt="화장실 안내 포스터"></div><figcaption><b>화장실 이용 안내</b>사내 환경 안내 포스터</figcaption></figure>
+  <figure class="full"><div class="trio"><div class="frame"><img src="works-facility-cup.png" alt="빈 컵을 든 데솔이"></div><div class="frame"><img src="works-facility-check.png" alt="안경을 쓰고 체크하는 데솔이"></div><div class="frame"><img src="works-facility-toilet.png" alt="화장실 앞에서 곤란해하는 데솔이"></div></div><figcaption><b>사내 시설 안내</b>안내문에 넣은 데솔이 이미지</figcaption></figure>
  </div>
 </section>
 

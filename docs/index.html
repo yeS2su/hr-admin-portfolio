@@ -6,7 +6,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://yes2su.github.io/hr-admin-portfolio/">
 <meta name="theme-color" content="#f7f7f2">
-<meta name="description" content="인사총무 실무자가 AI를 활용해 만든 업무관리 웹앱, 최종합격 안내 메일, 신입사원 온보딩 페이지, 웰컴키트 띠지, 주차할인 자동등록 웹앱, 회사 캐릭터 데솔이">
+<meta name="description" content="인사총무 실무자가 AI를 활용해 만든 업무관리 웹앱, 최종합격 안내 메일, 신입사원 온보딩 페이지, 웰컴키트 띠지, 주차할인 자동등록 웹앱, 회사 캐릭터 데솔이, 사내 포스터">
 <title>HR × AI Works | 인사·총무 AI 작업물</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -130,6 +130,16 @@ ul.points span{color:var(--sub);font-size:14px}
 .muse .frame{height:340px;display:flex;align-items:center;justify-content:center;padding:10px;margin:0}
 .muse .full .frame{height:420px}
 .muse .frame img{max-height:100%;max-width:100%;width:auto;background:none}
+.pgal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:end}
+.pgal figure{margin:0}
+.pgal .full{grid-column:1/-1}
+.pgal .frame{display:flex;align-items:center;justify-content:center;padding:12px;margin:0}
+.pgal .frame img{width:auto;max-width:100%;max-height:620px;background:none}
+.pgal .full .frame img{max-height:460px}
+.pgal .full .frame img.tall{max-height:640px}
+.pgal figcaption{font-size:13.5px;color:var(--sub);margin-top:10px;line-height:1.55}
+.pgal figcaption b{display:block;color:var(--ink);font-size:14.5px}
+@media (max-width:760px){.pgal{grid-template-columns:1fr}.pgal .frame img{max-height:none}}
 @media (max-width:760px){.mproc{flex-direction:column}.mproc i{transform:rotate(90deg);margin:0}.mchars{grid-template-columns:repeat(2,minmax(0,1fr))}.muse{grid-template-columns:1fr}.muse .frame{height:auto}}
 .pkrow{display:grid;grid-template-columns:3fr 2fr;gap:28px;align-items:center;margin-bottom:28px}
 .pkrow figure{margin:0}
@@ -229,13 +239,14 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
 
 <nav class="tabs" aria-label="작업물 분류">
  <div class="wrap" role="tablist">
-  <button class="tab" role="tab" data-id="all">전체<small>6</small></button>
+  <button class="tab" role="tab" data-id="all">전체<small>7</small></button>
   <button class="tab" role="tab" data-id="webapp">업무관리 웹앱</button>
   <button class="tab" role="tab" data-id="mascot">마스코트 데솔이</button>
   <button class="tab" role="tab" data-id="mail">합격 안내 메일</button>
   <button class="tab" role="tab" data-id="onboarding">온보딩 페이지</button>
   <button class="tab" role="tab" data-id="welcome-kit">웰컴키트 띠지</button>
   <button class="tab" role="tab" data-id="parking">주차할인 자동등록</button>
+  <button class="tab" role="tab" data-id="posters">포스터</button>
  </div>
 </nav>
 
@@ -248,7 +259,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
  <div class="competency-grid">
  <a href="#webapp"><small>업무 운영</small><b>기록과 처리 기준 정리</b><span>HR-Admin, 주차할인 등록</span></a>
  <a href="#onboarding"><small>입사자 안내</small><b>질문과 제도 정보 정리</b><span>온보딩 페이지, FAQ</span></a>
- <a href="#mail"><small>사내 콘텐츠</small><b>문구와 시각 자료 제작</b><span>합격 안내 메일, 웰컴키트</span></a>
+ <a href="#mail"><small>사내 콘텐츠</small><b>문구와 시각 자료 제작</b><span>합격 안내 메일, 웰컴키트, 포스터</span></a>
  </div>
 </section>
  <div class="grid">
@@ -275,6 +286,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
   <button class="card" data-go="parking">
    <div class="thumb"><img src="works-parking-thumb.jpg" alt="업체 콘솔과 주차등록 웹앱 비교"></div>
    <div class="body"><div class="kind">WEB APP <span class="ai">Claude</span></div><h3>임직원 주차할인 자동등록 웹앱</h3><p>담당자가 수동으로 등록하던 주차할인을 임직원이 개인 코드로 직접 등록하도록 고안한 웹앱</p></div>
+  </button>
+  <button class="card" data-go="posters">
+   <div class="thumb"><img src="works-poster-xmas-post.jpg" alt="크리스마스 이벤트 포스터"></div>
+   <div class="body"><div class="kind">POSTER</div><h3>사내 안내·행사 포스터</h3><p>회사 캐릭터를 넣어 만든 복지 제도 안내, 시설 안내, 연말 이벤트 포스터</p></div>
   </button>
  </div>
 </section>
@@ -343,11 +358,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
   <figure class="wide"><div class="frame"><img src="works-mascot-kickoff.jpg" alt="2026 하반기 킥오프 자료"></div><figcaption>마케팅팀 2026 하반기 킥오프 자료</figcaption></figure>
   <figure><div class="frame"><img src="works-mascot-newyear.jpg" alt="설 명절 인사 카드"></div><figcaption>마케팅팀 설 명절 인사</figcaption></figure>
   <figure class="wide"><div class="frame"><img src="works-mascot-meeting.jpg" alt="회의실의 데솔이와 구름이"></div><figcaption>데솔이와 구름이 활용 이미지</figcaption></figure>
-  <figure><div class="frame"><img src="works-mascot-poster.jpg" alt="화장실 안내 포스터"></div><figcaption>사내 환경 안내 포스터</figcaption></figure>
-  <figure class="wide"><div class="frame"><img src="works-mascot-lobby.jpg" alt="로비 연출 이미지"></div><figcaption>사옥 로비 연출 이미지</figcaption></figure>
   <figure><div class="frame"><img src="works-mascot-car.jpg" alt="주차등록 웹앱 이미지"></div><figcaption>임직원 주차등록 웹앱</figcaption></figure>
+  <figure class="full"><div class="frame"><img src="works-mascot-lobby.jpg" alt="로비 연출 이미지"></div><figcaption>사옥 로비 연출 이미지</figcaption></figure>
   <figure class="full"><div class="frame"><img src="works-band-mockup.jpg" alt="웰컴키트 띠지"></div><figcaption>웰컴키트 띠지</figcaption></figure>
  </div>
+ <p class="cap">사내 포스터는 <a href="#posters">포스터</a> 탭에 따로 모았습니다.</p>
 </section>
 
 <!-- MAIL -->
@@ -566,6 +581,30 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
 </section>
 
 
+<!-- POSTERS -->
+<section class="panel" id="p-posters" role="tabpanel" hidden>
+ <div class="sec-head"><span class="no">07</span><h2>사내 안내·행사 포스터</h2></div>
+ <p class="intro">사내 복지 제도와 시설 이용을 알리는 안내 포스터, 연말 이벤트 포스터입니다. 회사 캐릭터 데솔이와 구름이를 넣어 만들었습니다.</p>
+ <dl class="meta">
+  <div><dt>캐릭터</dt><dd>데솔이 · 구름이</dd></div>
+  <div><dt>직접 한 부분</dt><dd>문구 · 구성 · 캐릭터 연출</dd></div>
+  <div><dt>용도</dt><dd>제도 안내 · 시설 안내 · 행사 홍보</dd></div>
+ </dl>
+ <h3 class="sub">2026 연말 이벤트</h3>
+ <div class="pgal">
+  <figure><div class="frame"><img src="works-poster-xmas-dj.jpg" alt="DATASOLUTION CHRISTMAS 포스터"></div><figcaption><b>DATASOLUTION CHRISTMAS</b>감사 편지, 2027 소원 쓰기, 즉석사진 이벤트 안내</figcaption></figure>
+  <figure><div class="frame"><img src="works-poster-xmas-post.jpg" alt="DATASOLUTION POST 포스터"></div><figcaption><b>DATASOLUTION POST</b>편지 이벤트를 중심으로 한 같은 행사 포스터</figcaption></figure>
+ </div>
+ <h3 class="sub">사내 복지 안내</h3>
+ <div class="pgal">
+  <figure class="full"><div class="frame"><img class="tall" src="works-poster-snack.jpg" alt="스낵바 비용 지원 안내 포스터"></div><figcaption><b>스낵바 비용 지원 시행 안내</b>사내 무인편의점(스낵24) 이용 금액의 40%를 회사가 지원하는 제도 시행(12.3) 안내</figcaption></figure>
+ </div>
+ <h3 class="sub">사내 시설 안내</h3>
+ <div class="pgal">
+  <figure class="full"><div class="frame"><img src="works-mascot-poster.jpg" alt="화장실 안내 포스터"></div><figcaption><b>화장실 이용 안내</b>사내 환경 안내 포스터</figcaption></figure>
+ </div>
+</section>
+
 </main>
 
 <footer>
@@ -574,7 +613,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
 
 <script>
 (function(){
- var ids=['all','webapp','mascot','mail','onboarding','welcome-kit','parking'];
+ var ids=['all','webapp','mascot','mail','onboarding','welcome-kit','parking','posters'];
  var tabs=[].slice.call(document.querySelectorAll('.tab'));
  function show(id,scroll){
   if(ids.indexOf(id)<0) id='all';
